@@ -1,153 +1,130 @@
-# Smart Career Recommendation
+# Smart Career Recommendation using Data-Driven Intelligence
 
-A career recommendation and job verification application built using Python and Streamlit. The system helps users find job opportunities based on skills extracted from PDF resumes and checks job postings using machine learning models trained on a fake job posting dataset.
+An integrated Machine Learning and Natural Language Processing web application built with **Python** and **Streamlit**. The system parses PDF resumes, extracts technical and multi-domain skills, fetches live job openings using the JSearch API, and verifies job posting authenticity using machine learning classification models trained on a fake job postings dataset.
+
+## Team Members
+- **Komara Manasa** (`23R11A6223`)
+- **Yemma Shiva Shankar** (`23R11A6247`)
+- **Karimangali Akshay** (`23R11A6221`)
+
+**Project Guide:** Ms. Soujenya Voggu  
+**Department:** Computer Science & Engineering (Cyber Security)  
+**Institution:** Geethanjali College of Engineering and Technology (Autonomous), Hyderabad
+
+---
 
 ## Key Features
+1. **Resume PDF Processing:** Extracts and cleans raw text from uploaded PDF resumes using `PyPDF2` and regular expressions.
+2. **NLP Skill Extraction:** Identifies relevant skills from resumes across multiple domains using `spaCy` and boundary-aware pattern matching.
+3. **Live Job Matching:** Queries the RapidAPI JSearch REST API using extracted skills (with fallback demonstration data when no API key is set).
+4. **Job Authenticity Verification:** Compares **Random Forest**, **Support Vector Machine (SVM)**, **Logistic Regression**, and **Multinomial Naive Bayes** models on TF-IDF features to classify postings as **Authentic** or **Suspicious**.
+5. **Explainable Output:** Displays confidence scores and supporting verification indicators from the job description.
+6. **SQLite Storage:** Logs uploaded resumes, extracted skills, job searches, and verification history locally.
+7. **Analytics Dashboard:** Visualizes model evaluation metrics (from `models/training_stats.json`) and historical verification records using Plotly.
 
-1. Resume PDF Processing: Extracts text from PDF resumes and cleans the extracted content.
-2. Skill Extraction: Identifies relevant skills from the resume using NLP techniques.
-3. Job Matching: Uses the JSearch API to search for job postings based on extracted skills.
-4. Job Verification: Compares Random Forest, Support Vector Machine, Logistic Regression, and Naive Bayes models to classify job postings.
-5. Verification Details: Provides the prediction result along with supporting checks from the job posting.
-6. SQLite Database: Stores resume information, extracted skills, job searches, and verification history.
-7. Dashboard: Displays model evaluation results and previous verification information.
+---
 
-## Project Structure
+## Repository Structure
 
 ```text
-SmartCareerRecommendation/
-├── app.py
-├── requirements.txt
-├── .env.example
+Minor_Project/
+├── app.py                                   # Main Streamlit entry point (Home + Step 1)
+├── requirements.txt                         # Python dependencies
+├── .env.example                             # Environment variable template (no secrets)
+├── .gitignore                               # Ignores .env, __pycache__, *.db, logs
 ├── README.md
+├── SmartCareer_Project_Presentation.pptx    # Generated editable presentation deck
+│
+├── 1_Abstract/
+│   └── Abstract.txt                         # Official project title, team, and abstract
+├── 2_Documentation/
+│   └── SmartCareer_Research_Paper.pdf       # Project research paper / documentation
+├── 3_PPTs/
+│   ├── Design_Review_Presentation.pdf       # Review 1 / Design presentation (14 slides)
+│   └── Minor_Project_Final_Presentation.pdf # Final review presentation (16 slides)
+├── 4_User_Guide/
+│   ├── User_Guide_and_Execution_Manual.docx # Software requirements & execution guide (Word)
+│   └── User_Guide_and_Execution_Manual.md   # Software requirements & step-by-step guide
+├── 5_Video_Recording/
+│   └── README.md                            # Project demo video / link placeholder
+│
+├── .streamlit/config.toml
+├── assets/custom.css
+├── data/fake_job_postings.csv
+├── database/db_handler.py
+├── jobs/recommender.py
+├── models/
+│   ├── best_job_verifier.joblib
+│   ├── tfidf_vectorizer.joblib
+│   └── training_stats.json
+├── pages/
+│   ├── 1_Upload_Resume.py
+│   ├── 2_Extract_Skills.py
+│   ├── 3_Live_Jobs.py
+│   ├── 4_Verify_Job.py
+│   └── 5_Dashboard.py
 ├── resume/
-│   ├── __init__.py
 │   ├── parser.py
 │   └── cleaner.py
-├── utils/
-│   ├── __init__.py
-│   └── nlp_skills.py
-├── jobs/
-│   ├── __init__.py
-│   └── recommender.py
-├── verification/
-│   ├── __init__.py
-│   ├── trainer.py
-│   └── model.py
-├── database/
-│   ├── __init__.py
-│   └── db_handler.py
-├── assets/
-│   └── custom.css
-└── data/
-    └── fake_job_postings.csv
-Installation and Setup
-1. Prerequisites
+├── utils/nlp_skills.py
+└── verification/
+    ├── model.py
+    └── trainer.py
+```
 
-Make sure Python 3.8 or a later version is installed.
+---
 
-2. Install Dependencies
+## Installation and Setup
 
-Run:
+### 1. Prerequisites
+- Python 3.8 or later (Python 3.10 / 3.11 recommended)
+- Visual Studio Code (or any IDE) and a modern web browser
 
+### 2. Install Dependencies
+```bash
 pip install -r requirements.txt
+python -m spacy download en_core_web_sm
+```
 
-The application uses Python libraries such as Streamlit, PyPDF2, spaCy, NLTK, scikit-learn, pandas, NumPy, requests, joblib, and Plotly.
-
-3. API Setup
-
-The application can use the JSearch API to search for live job postings.
-
-Create a .env file in the project root and add your API key:
-
+### 3. API Setup (Optional for Live Job Search)
+Create a `.env` file in the project root based on `.env.example`:
+```env
 RAPIDAPI_KEY=your_api_key_here
+```
+> **Note:** Never commit `.env` to GitHub. When `RAPIDAPI_KEY` is not configured, the application automatically uses built-in sample job listings for demonstration.
 
-The .env file is not included in the GitHub repository. The repository contains .env.example as a template.
-
-If the API key is not available, the application can use the available job data in the project for demonstration purposes.
-
-4. Training the Model
-
-The job verification model uses a fake job posting dataset for training.
-
-Place the dataset at:
-
-data/fake_job_postings.csv
-
-Then run:
-
+### 4. Training the Model (Optional — Pre-trained Models Included)
+```bash
 python -m verification.trainer
+```
+This reads `data/fake_job_postings.csv`, extracts TF-IDF features, compares Random Forest, SVM, Logistic Regression, and Multinomial Naive Bayes using Accuracy, Precision, Recall, and F1-score, and saves the best model, vectorizer, and metrics inside `models/`.
 
-The training script processes the dataset, converts the job posting text into TF-IDF features, trains multiple classification models, evaluates them, and saves the selected model and vectorizer in the models folder.
-
-The models compared are:
-
-Random Forest
-Support Vector Machine
-Logistic Regression
-Multinomial Naive Bayes
-
-The evaluation includes:
-
-Accuracy
-Precision
-Recall
-F1-score
-5. Running the Application
-
-Start the Streamlit application using:
-
+### 5. Running the Application
+```bash
 python -m streamlit run app.py
+```
+Open `http://localhost:8501` in your browser.
 
-The application will open in the browser at:
+---
 
-http://localhost:8501
-Application Workflow
-Upload a resume in PDF format.
-Extract and clean the resume text.
-Extract relevant skills from the resume.
-Search for job postings based on the extracted skills.
-Select a job posting for verification.
-Use the trained machine learning model to classify the job posting.
-View the verification result and previous results in the dashboard.
-Machine Learning
+## Application Workflow
+1. **Upload Resume** — Upload a PDF resume to extract and clean text.
+2. **Extract Skills** — Run the NLP skill extraction pipeline.
+3. **Live Match** — Search job openings matching the extracted skills.
+4. **Verify Job** — Paste or select a job description to classify it as **Authentic** or **Suspicious** with confidence score and indicators.
+5. **Dashboard** — Review model comparison metrics and SQLite verification logs.
 
-The verification module uses TF-IDF to convert job posting text into numerical features.
+---
 
-The following classification models are trained and compared:
+## Tech Stack
+- **Language & UI:** Python, Streamlit, Custom CSS
+- **Resume & NLP:** PyPDF2, spaCy, NLTK, Regular Expressions (`re`)
+- **Machine Learning:** scikit-learn (TF-IDF, Random Forest, SVM, Logistic Regression, Multinomial Naive Bayes), Joblib
+- **APIs & Data:** RapidAPI (JSearch), Requests, python-dotenv, Pandas, NumPy
+- **Database & Visualization:** SQLite3, Plotly
 
-Random Forest
-Support Vector Machine
-Logistic Regression
-Multinomial Naive Bayes
+---
 
-The model evaluation results are stored in the models folder along with the trained model and TF-IDF vectorizer.
-
-Database
-
-The project uses SQLite for local data storage.
-
-The database can store information related to:
-
-Resumes
-Extracted skills
-Job searches
-Job postings
-Verification results
-Project Technologies
-Python
-Streamlit
-PyPDF2
-spaCy
-NLTK
-scikit-learn
-pandas
-NumPy
-REST API
-SQLite
-Plotly
-Notes
-
-The project was developed as a student project to understand resume processing, NLP, API-based job searching, machine learning classification, and database operations.
-
-The machine learning results depend on the dataset used for training. Therefore, the verification result should be treated as a prediction based on the available training data and not as a guaranteed determination that a job posting is genuine or fraudulent.
+## Notes
+- This project was developed as an academic mini-project at Geethanjali College of Engineering and Technology (Autonomous), Hyderabad.
+- Verification predictions depend on the dataset used for training (`data/fake_job_postings.csv`) and should be treated as decision-support guidance rather than a guaranteed determination of job authenticity.
