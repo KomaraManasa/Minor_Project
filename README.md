@@ -44,6 +44,7 @@ Minor_Project/
 │   └── Minor_Project_Final_Presentation.pdf # Final review presentation (16 slides)
 ├── 4_User_Guide/
 │   ├── User_Guide_and_Execution_Manual.docx # Software requirements & execution guide (Word)
+│   ├── User_Guide_and_Execution_Manual.pdf  # Previewable PDF version for GitHub
 │   └── User_Guide_and_Execution_Manual.md   # Software requirements & step-by-step guide
 ├── 5_Video_Recording/
 │   └── README.md                            # Project demo video / link placeholder
