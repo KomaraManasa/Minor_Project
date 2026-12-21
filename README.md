@@ -13,6 +13,12 @@ An integrated Machine Learning and Natural Language Processing web application b
 
 ---
 
+## Abstract
+
+![Project Abstract](1_Abstract/Abstract.png)
+
+---
+
 ## Key Features
 1. **Resume PDF Processing:** Extracts and cleans raw text from uploaded PDF resumes using `PyPDF2` and regular expressions.
 2. **NLP Skill Extraction:** Identifies relevant skills from resumes across multiple domains using `spaCy` and boundary-aware pattern matching.
@@ -36,7 +42,7 @@ Minor_Project/
 ├── SmartCareer_Project_Presentation.pptx    # Generated editable presentation deck
 │
 ├── 1_Abstract/
-│   └── Abstract.txt                         # Official project title, team, and abstract
+│   └── Abstract.png                         # Official project abstract image (title, team, PO/PSO/SDG mapping)
 ├── 2_Documentation/
 │   └── SmartCareer_Research_Paper.pdf       # Project research paper / documentation
 ├── 3_PPTs/
