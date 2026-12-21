@@ -42,7 +42,7 @@ Minor_Project/
 ├── SmartCareer_Project_Presentation.pptx    # Generated editable presentation deck
 │
 ├── 1_Abstract/
-│   └── Abstract.png                         # Official project abstract image (title, team, PO/PSO/SDG mapping)
+│   └── Abstract.png                         # Official project abstract image (title, team, guide, abstract)
 ├── 2_Documentation/
 │   └── SmartCareer_Research_Paper.pdf       # Project research paper / documentation
 ├── 3_PPTs/
