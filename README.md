@@ -53,7 +53,8 @@ Minor_Project/
 │   ├── User_Guide_and_Execution_Manual.docx # Software requirements & execution guide (Word)
 │   └── User_Guide_and_Execution_Manual.pdf  # Previewable PDF version for GitHub
 ├── 5_Video_Recording/
-│   └── README.md                            # Project demo video / link placeholder
+│   ├── SmartCareer_Demo_Video.mp4           # Project demo video recording (6.26 MB)
+│   └── README.md                            # Demo video description
 │
 ├── .streamlit/config.toml
 ├── assets/custom.css
