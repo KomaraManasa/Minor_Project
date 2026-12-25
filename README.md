@@ -44,6 +44,7 @@ Minor_Project/
 ├── 1_Abstract/
 │   └── Abstract.png                         # Official project abstract image (title, team, guide, abstract)
 ├── 2_Documentation/
+│   ├── Mini_Project_Final_Report.pdf        # Complete mini project final report (72 pages)
 │   └── SmartCareer_Research_Paper.pdf       # Project research paper / documentation
 ├── 3_PPTs/
 │   ├── Design_Review_Presentation.pdf       # Review 1 / Design presentation (14 slides)
